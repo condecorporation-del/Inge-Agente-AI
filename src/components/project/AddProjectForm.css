@@ -1,0 +1,16 @@
+.add-project-form {
+  background: var(--color-accent-light);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
+  border-radius: var(--radius-xl);
+  margin: 0 0 16px;
+  padding: 20px;
+}
+
+.add-project-form .form-panel__title {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.add-project-form .form-actions {
+  margin-top: 12px;
+}

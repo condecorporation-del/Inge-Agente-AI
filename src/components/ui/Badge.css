@@ -1,0 +1,11 @@
+.badge {
+  background: var(--badge-bg);
+  border: 1px solid color-mix(in srgb, var(--badge-color) 30%, transparent);
+  border-radius: 20px;
+  color: var(--badge-color);
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 10px;
+  white-space: nowrap;
+}

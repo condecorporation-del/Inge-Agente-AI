@@ -1,0 +1,107 @@
+.gastos-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gastos-tab__head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.gastos-tab__head span {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.gastos-tab__head strong {
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.gastos-tab__category {
+  border-radius: var(--radius-lg);
+}
+
+.gastos-tab__category-head {
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 16px;
+}
+
+.gastos-tab__category-head span,
+.gastos-tab__category-head strong {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.gastos-tab__invoice {
+  color: var(--color-text-soft);
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.gastos-tab__amount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* ── Per-row action buttons (✏️ ✕) ── */
+.gastos-tab__row-actions {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+}
+
+/* Comprobante icon in normal row */
+.gastos-tab__comp-icon {
+  font-size: 14px;
+}
+
+/* ── Inline edit row ── */
+.gastos-tab__edit-row > td {
+  padding: 4px 6px;
+}
+
+.gastos-tab__inline-form {
+  background: var(--color-accent-light);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 22%, transparent);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.gastos-tab__inline-title {
+  color: var(--color-accent-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.amount-field-combo__row {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(108px, 130px) 1fr;
+}
+
+.amount-field-combo__currency .field__label,
+.amount-field-combo__amount .field__label {
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .amount-field-combo__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 639px) {
+  .gastos-tab {
+    gap: 12px;
+  }
+}

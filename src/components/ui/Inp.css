@@ -1,0 +1,29 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field--wide {
+  grid-column: span 2;
+}
+
+.field__label {
+  color: #374151;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.field__control {
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  outline: none;
+  padding: 7px 10px;
+}
+
+@media (max-width: 900px) {
+  .field--wide {
+    grid-column: span 1;
+  }
+}

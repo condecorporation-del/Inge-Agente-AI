@@ -1,0 +1,225 @@
+.archivo-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: var(--space-page);
+}
+
+/* ─── Header ─────────────────────────────────────────────────────── */
+.archivo-view__header {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.archivo-view__title {
+  color: var(--color-text);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.archivo-view__count {
+  background: var(--color-border-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  padding: 3px 10px;
+}
+
+/* ─── Cards grid ─────────────────────────────────────────────────── */
+.archivo-view__grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* ─── Individual card ────────────────────────────────────────────── */
+.archivo-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.archivo-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.archivo-card__header {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.archivo-card__name {
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.archivo-card__client {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.archivo-card__badge {
+  background: #fef9c3;
+  border: 1px solid #fde68a;
+  border-radius: 99px;
+  color: #92400e;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+}
+
+.archivo-card__date {
+  color: var(--color-text-soft);
+  font-size: 12px;
+}
+
+/* ─── Stats row ──────────────────────────────────────────────────── */
+.archivo-card__stats {
+  background: var(--color-border-soft);
+  border-radius: var(--radius-md);
+  display: flex;
+  gap: 0;
+  overflow: hidden;
+}
+
+.archivo-card__stat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+}
+
+.archivo-card__stat + .archivo-card__stat {
+  border-left: 1px solid var(--color-border);
+}
+
+.archivo-card__stat span {
+  color: var(--color-text-soft);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.archivo-card__stat strong {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.is-positive {
+  color: var(--color-success);
+}
+
+.is-negative {
+  color: var(--color-danger);
+}
+
+/* ─── Action buttons ─────────────────────────────────────────────── */
+.archivo-card__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.archivo-card__btn {
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  transition: background var(--transition-fast), transform 0.12s ease, opacity var(--transition-fast);
+}
+
+.archivo-card__btn:active {
+  transform: scale(0.97);
+}
+
+.archivo-card__btn--detail {
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  color: #fff;
+}
+
+.archivo-card__btn--detail:hover {
+  background: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+}
+
+.archivo-card__btn--export {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.archivo-card__btn--export:hover {
+  background: var(--color-border-soft);
+  border-color: #d1d5db;
+  color: var(--color-text);
+}
+
+.archivo-card__btn--delete {
+  background: transparent;
+  border: 1px solid #fecaca;
+  color: var(--color-danger);
+  margin-left: auto;
+}
+
+.archivo-card__btn--delete:hover {
+  background: #fee2e2;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .archivo-view__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .archivo-view {
+    gap: 16px;
+    padding: var(--space-page-mobile);
+  }
+
+  .archivo-card {
+    padding: 14px;
+  }
+
+  .archivo-card__stats {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .archivo-card__stat + .archivo-card__stat {
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .archivo-card__actions {
+    gap: 6px;
+  }
+
+  .archivo-card__btn--delete {
+    margin-left: 0;
+    width: 100%;
+  }
+}

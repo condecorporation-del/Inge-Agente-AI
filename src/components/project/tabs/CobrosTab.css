@@ -1,0 +1,114 @@
+.cobros-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cobros-tab__stats {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.cobros-tab__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cobros-tab__amount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.cobros-tab__status {
+  border: 1px solid;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 12px;
+  transition: opacity var(--transition-fast), transform 0.12s ease;
+}
+
+.cobros-tab__status:hover {
+  opacity: 0.82;
+}
+
+.cobros-tab__status:active {
+  transform: scale(0.96); /* override global 0.97 */
+}
+
+.cobros-tab__status.is-paid {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: var(--color-success);
+}
+
+.cobros-tab__status.is-pending {
+  background: #fef9c3;
+  border-color: #fde68a;
+  color: #a16207;
+}
+
+/* ── Per-row action buttons (✏️ ✕) ── */
+.cobros-tab__row-actions {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+}
+
+/* Comprobante icon in normal row */
+.cobros-tab__comp-icon {
+  font-size: 14px;
+}
+
+/* ── Inline edit row ── */
+.cobros-tab__edit-row > td {
+  padding: 4px 6px;
+}
+
+.cobros-tab__inline-form {
+  background: var(--color-accent-light);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 22%, transparent);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.cobros-tab__inline-title {
+  color: var(--color-accent-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.amount-field-combo__row {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(108px, 130px) 1fr;
+}
+
+.amount-field-combo__currency .field__label,
+.amount-field-combo__amount .field__label {
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .amount-field-combo__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 639px) {
+  .cobros-tab__stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .cobros-tab__stats {
+    grid-template-columns: 1fr;
+  }
+}

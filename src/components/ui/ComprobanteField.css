@@ -1,0 +1,78 @@
+.comp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.comp-field__row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 36px;
+}
+
+.comp-field__btn {
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 5px 12px;
+  transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.comp-field__btn:hover {
+  background: var(--color-border-soft);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Image thumbnail — clickable to open full size */
+.comp-field__thumb {
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  height: 60px;
+  object-fit: cover;
+  transition: opacity var(--transition-fast);
+  width: 60px;
+}
+
+.comp-field__thumb:hover {
+  opacity: 0.82;
+}
+
+/* PDF filename label */
+.comp-field__pdf {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Remove button nudge */
+.comp-field__clear {
+  color: var(--color-text-soft);
+  font-size: 11px;
+}
+
+.comp-field__clear:hover {
+  color: var(--color-danger);
+}
+
+/* Inline validation error */
+.comp-field__error {
+  color: var(--color-danger);
+  font-size: 12px;
+}
+
+/* Hidden file input */
+.comp-field__input {
+  display: none;
+}

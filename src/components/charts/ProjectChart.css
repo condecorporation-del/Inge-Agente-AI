@@ -1,0 +1,43 @@
+.project-chart {
+  background: var(--color-surface);
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 8px 28px rgba(17, 24, 39, 0.08);
+  padding: 18px 20px;
+}
+
+.project-chart__title {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.project-chart__subtitle {
+  color: #9ca3af;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.project-chart__canvas {
+  min-width: 0;
+  position: relative;
+  width: 100%;
+}
+
+.project-chart__overlay {
+  align-items: center;
+  bottom: 0;
+  color: #999;
+  display: flex;
+  font-size: 13px;
+  font-weight: 600;
+  justify-content: center;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  text-align: center;
+  top: 0;
+  z-index: 2;
+}

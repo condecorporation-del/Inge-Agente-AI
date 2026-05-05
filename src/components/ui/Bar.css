@@ -1,0 +1,15 @@
+.bar {
+  background: var(--color-border);
+  border-radius: 99px;
+  flex: 1;
+  height: var(--bar-height);
+  overflow: hidden;
+}
+
+.bar__fill {
+  background: var(--bar-color);
+  border-radius: 99px;
+  height: 100%;
+  transform-origin: left;
+  animation: bar-fill-in 0.6s ease-out both;
+}

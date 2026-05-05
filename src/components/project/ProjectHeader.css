@@ -1,0 +1,235 @@
+.project-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 14px 18px;
+}
+
+/* ─── Archived banner ────────────────────────────────────────────── */
+.project-header__archived-banner {
+  align-items: center;
+  background: #fef9c3;
+  border-radius: var(--radius-sm);
+  color: #a16207;
+  display: flex;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 4px;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+}
+
+.project-header__top {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.project-header__badges {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ─── Archive action button ──────────────────────────────────────── */
+.project-header__archive-btn {
+  background: #fef9c3;
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-sm);
+  color: #92400e;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.project-header__archive-btn:hover {
+  background: #fde68a;
+  border-color: #fcd34d;
+}
+
+.project-header__archive-btn:active {
+  transform: scale(0.97);
+}
+
+.project-header__edit-btn {
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  border-radius: var(--radius-sm);
+  color: var(--color-accent);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.project-header__edit-btn:hover {
+  background: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
+}
+
+.project-header__edit-btn:active {
+  transform: scale(0.97);
+}
+
+/* ─── Edit project modal ─────────────────────────────────────────── */
+.project-header__modal-root {
+  align-items: center;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 16px;
+  position: fixed;
+  z-index: 10000;
+}
+
+.project-header__modal-backdrop {
+  background: rgb(15 23 42 / 0.45);
+  border: none;
+  cursor: pointer;
+  inset: 0;
+  padding: 0;
+  position: absolute;
+}
+
+.project-header__modal-panel {
+  max-height: min(90vh, 640px);
+  overflow-y: auto;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+@media (min-width: 540px) {
+  .project-header__modal-panel {
+    max-width: 520px;
+  }
+}
+
+.project-header__back {
+  background: none;
+  color: var(--color-text-soft);
+  cursor: pointer;
+  font-size: 12px;
+  margin-bottom: 2px;
+  padding: 0;
+  transition: color var(--transition-fast);
+}
+
+.project-header__back:hover {
+  color: var(--color-text-muted);
+}
+
+.project-header h1 {
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.project-header__meta {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.project-header__progress {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.project-header__progress span {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.project-header__progress input {
+  flex: 1;
+}
+
+.project-header__progress strong {
+  color: var(--color-accent);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  min-width: 38px;
+  text-align: right;
+}
+
+/* ─── Tabs ───────────────────────────────────────────────────────── */
+.project-tabs {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  gap: 2px;
+  padding: 0 18px;
+}
+
+.project-tabs button {
+  background: none;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 10px 14px;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+  white-space: nowrap;
+}
+
+.project-tabs button:active {
+  opacity: 0.7;
+  /* override global scale(0.97) — tabs should not shrink horizontally */
+  transform: none;
+}
+
+.project-tabs button:hover:not(.is-active) {
+  color: var(--color-text);
+}
+
+.project-tabs button.is-active {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* ─── Mobile ─────────────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  .project-header {
+    padding: 12px 14px;
+  }
+
+  .project-header__top {
+    gap: 8px;
+  }
+
+  .project-header h1 {
+    font-size: 15px;
+  }
+
+  .project-header__progress {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Tabs: horizontal scroll on mobile */
+  .project-tabs {
+    overflow-x: auto;
+    padding: 0 14px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .project-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-tabs button {
+    flex-shrink: 0;
+  }
+}
