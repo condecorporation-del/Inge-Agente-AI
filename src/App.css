@@ -12,6 +12,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  min-width: 0;
   overflow: hidden;
 }
 
@@ -59,34 +60,17 @@
   padding: 18px;
 }
 
-/* ─── Sidebar overlay (mobile only) ─────────────────────────────── */
+.mobile-hamburger,
 .sidebar-overlay {
   display: none;
 }
 
-/* ─── Mobile top bar with hamburger ─────────────────────────────── */
-.mobile-topbar {
-  display: none;
-}
-
-.hamburger-btn {
+.app-auth-loading {
   align-items: center;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid #3f3f46;
-  border-radius: var(--radius-sm);
-  color: #e4e4e7;
-  cursor: pointer;
-  display: inline-flex;
-  font-size: 16px;
+  color: var(--color-text-soft);
+  display: flex;
   justify-content: center;
-  line-height: 1;
-  padding: 6px 10px;
-  transition: background var(--transition-fast), border-color var(--transition-fast);
-}
-
-.hamburger-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: #52525b;
+  min-height: 100vh;
 }
 
 /* ─── Tablet (640px – 1024px) ───────────────────────────────────── */
@@ -99,8 +83,8 @@
   }
 }
 
-/* ─── Mobile (< 640px) ──────────────────────────────────────────── */
-@media (max-width: 639px) {
+/* ─── Mobile (< 768px) ──────────────────────────────────────────── */
+@media (max-width: 767px) {
   .app-shell {
     border: none;
     border-radius: 0;
@@ -112,6 +96,12 @@
     width: 100%;
   }
 
+  .app-main__scroll,
+  .app-main__content {
+    padding-top: 58px;
+    width: 100%;
+  }
+
   .app-main__content {
     padding: var(--space-page-mobile);
   }
@@ -120,29 +110,35 @@
     padding: 12px 14px 0;
   }
 
-  /* Overlay behind open sidebar */
+  .mobile-hamburger {
+    align-items: center;
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    color: #f9fafb;
+    cursor: pointer;
+    display: flex;
+    font-size: 20px;
+    height: 44px;
+    justify-content: center;
+    left: 12px;
+    line-height: 1;
+    padding: 0;
+    position: fixed;
+    top: 12px;
+    width: 44px;
+    z-index: 230;
+  }
+
   .sidebar-overlay {
     background: rgba(0, 0, 0, 0.45);
     bottom: 0;
-    display: block;
+    display: flex;
     left: 0;
     position: fixed;
     right: 0;
     top: 0;
     z-index: 199;
-  }
-
-  /* Hamburger topbar */
-  .mobile-topbar {
-    align-items: center;
-    background: var(--color-sidebar);
-    border-bottom: 1px solid var(--color-sidebar-border);
-    display: flex;
-    gap: 12px;
-    padding: 10px 14px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
   }
 }
 

@@ -376,7 +376,7 @@ export function Overview({ projects, onSelect }) {
               Sin actividad en este período
             </div>
           )}
-          <ResponsiveContainer width="100%" height={280} debounce={50}>
+          <ResponsiveContainer width="100%" height="100%" debounce={50}>
             <AreaChart data={chartData} margin={{ top: 8, right: 12, left: 4, bottom: 8 }}>
               <defs>
                 <linearGradient id="dashIngresos" x1="0" y1="0" x2="0" y2="1">

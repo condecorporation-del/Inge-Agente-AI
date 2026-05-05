@@ -20,6 +20,7 @@
 }
 
 .project-chart__canvas {
+  height: 220px;
   min-width: 0;
   position: relative;
   width: 100%;
@@ -40,4 +41,16 @@
   text-align: center;
   top: 0;
   z-index: 2;
+}
+
+@media (max-width: 639px) {
+  .project-chart {
+    overflow-x: auto;
+    padding: 14px;
+  }
+
+  .project-chart__canvas {
+    height: 200px;
+    min-width: 320px;
+  }
 }

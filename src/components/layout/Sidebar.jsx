@@ -37,6 +37,7 @@ export function Sidebar({
   onSelectProject,
   onAddProject,
   onSelectArchive,
+  onSignOut,
 }) {
   const activos = projects.filter((p) => p.status === "activo").length;
   const pendingCobros = projects.flatMap((p) => p.cobros.filter((c) => !c.cobrado));
@@ -129,6 +130,9 @@ export function Sidebar({
         >
           <span>Archivo</span>
           {archivedCount > 0 && <span className="sidebar__archive-count">{archivedCount}</span>}
+        </button>
+        <button className="sidebar__logout-btn" onClick={onSignOut} title="Cerrar sesion" type="button">
+          Cerrar sesion
         </button>
       </div>
     </aside>

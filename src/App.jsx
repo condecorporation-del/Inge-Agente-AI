@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useSupabaseProjects } from "./hooks/useDashboardData";
+import { supabase } from "./lib/supabase";
 import {
   archiveProjectById,
   deleteArchivedProjectById,
@@ -15,6 +16,7 @@ import { ResumenTab } from "./components/project/tabs/ResumenTab";
 import { GastosTab } from "./components/project/tabs/GastosTab";
 import { CobrosTab } from "./components/project/tabs/CobrosTab";
 import { TareasTab } from "./components/project/tabs/TareasTab";
+import { LoginScreen } from "./components/auth/LoginScreen";
 import "./App.css";
 
 const TABS = [
@@ -24,8 +26,8 @@ const TABS = [
   { k: "tareas", l: "✅ Tareas" },
 ];
 
-export default function App() {
-  const { projects, setProjects, loading, error, refetch } = useSupabaseProjects();
+function DashboardShell({ onSignOut }) {
+  const { projects, loading, error, refetch } = useSupabaseProjects();
   const projectsRef = useRef(projects);
   useEffect(() => {
     projectsRef.current = projects;
@@ -92,6 +94,7 @@ export default function App() {
     setAddingP(false);
     setViewArchivedId(null);
     setActiveView(null);
+    closeSidebar();
   };
 
   const goOverview = () => {
@@ -155,11 +158,20 @@ export default function App() {
         onAddProject={() => { setAddingP(true); setActiveId(null); setViewArchivedId(null); setActiveView(null); closeSidebar(); }}
         onSelectArchive={goArchive}
         onSelectOverview={goOverview}
-        onSelectProject={(id) => { selectProject(id); closeSidebar(); }}
+        onSelectProject={selectProject}
+        onSignOut={onSignOut}
         projects={activeProjects}
       />
 
       <main className="app-main">
+        <button
+          type="button"
+          className="mobile-hamburger"
+          aria-label="Abrir menu"
+          onClick={() => setSidebarOpen((open) => !open)}
+        >
+          ☰
+        </button>
         {error && (
           <div className="data-load-banner data-load-banner--error" role="alert">
             <span>No se pudieron cargar los proyectos: {error}</span>
@@ -173,16 +185,6 @@ export default function App() {
             Cargando proyectos…
           </div>
         )}
-        <div className="mobile-topbar">
-          <button
-            aria-label="Abrir menú"
-            className="hamburger-btn"
-            onClick={() => setSidebarOpen((o) => !o)}
-          >
-            ☰
-          </button>
-        </div>
-
         {addingP && (
           <div className="app-main__form">
             <AddProjectForm onAdd={addProject} onClose={() => setAddingP(false)} />
@@ -237,4 +239,50 @@ export default function App() {
       </main>
     </div>
   );
+}
+
+export default function App() {
+  const [session, setSession] = useState(null);
+  const [authReady, setAuthReady] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (!mounted) return;
+      setSession(data.session ?? null);
+      setAuthReady(true);
+    });
+
+    const { data: authListener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession ?? null);
+      setAuthReady(true);
+    });
+
+    return () => {
+      mounted = false;
+      authListener.subscription.unsubscribe();
+    };
+  }, []);
+
+  const handleSignOut = async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      console.error(error.message);
+    }
+  };
+
+  if (!authReady) {
+    return (
+      <div className="app-auth-loading" role="status">
+        Verificando sesion...
+      </div>
+    );
+  }
+
+  if (!session) {
+    return <LoginScreen />;
+  }
+
+  return <DashboardShell onSignOut={handleSignOut} />;
 }
